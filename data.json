@@ -2,7 +2,7 @@
   "name": "Audrey Nabilla Laksono",
   "program": "S1 Sistem Informasi",
   "university": "Universitas Dian Nuswantoro (UDINUS) Semarang",
-  "status": "Semester 5 Aktif · Kelas Unggulan",
+  "status": "Semester 5 · Kelas Unggulan",
   "tagline": "Menyelaraskan kebutuhan manusia, proses bisnis, dan rekayasa kode ke dalam aplikasi web berarsitektur MVC, riset UI/UX tervalidasi statistik, tata kelola enterprise, serta analitika data.",
   "email": "112202407171@mhs.dinus.ac.id",
   "github": "https://github.com/audreynabilla",
@@ -70,7 +70,7 @@
       "num": "01",
       "category": "web",
       "category_label": "Aplikasi Web & REST API",
-      "title": "PawSpa — Sistem Reservasi & Manajemen Layanan Grooming Hewan",
+      "title": "PawSpa: Sistem Reservasi & Manajemen Layanan Grooming Hewan",
       "context": "Pemrograman Web Lanjut (Semester 4) · Proyek Akhir Kelompok 7",
       "desc": "Aplikasi web reservasi perawatan hewan peliharaan (anjing dan kucing) yang dibangun menggunakan arsitektur Model-View-Controller (MVC) dengan PHP Native OOP dan MySQL. Mendukung alur lengkap dua peran: pelanggan dapat memilih paket layanan, mengunggah foto hewan serta bukti transfer pembayaran, dan memantau status reservasi secara real-time; administrator mengelola katalog paket, memverifikasi bukti transaksi, dan memantau laporan layanan.",
       "stack": [
@@ -82,7 +82,23 @@
       ],
       "github": "https://github.com/audreynabilla/UAS-kelompok-7",
       "demo": null,
-      "short": "Aplikasi web reservasi grooming hewan peliharaan dengan dua peran: pelanggan dan administrator."
+      "short": "Aplikasi web reservasi grooming hewan peliharaan dengan dua peran: pelanggan dan administrator.",
+      "previews": [
+        {
+          "src": "assets/projects/pawspa-catalog.webp",
+          "caption": "Antarmuka pelanggan: katalog layanan grooming dan reservasi",
+          "width": 1280,
+          "height": 800,
+          "contain": false
+        },
+        {
+          "src": "assets/projects/pawspa-admin.webp",
+          "caption": "Dashboard administrator: ringkasan statistik dan verifikasi booking",
+          "width": 1280,
+          "height": 800,
+          "contain": false
+        }
+      ]
     },
     {
       "id": "pwl-crud",
@@ -100,8 +116,24 @@
         "Bcrypt Hashing"
       ],
       "github": "https://github.com/audreynabilla/pwl-crud-07171",
-      "demo": "https://youtu.be/afBZMuH899g",
-      "short": "Sistem inventaris berarsitektur MVC dengan layanan RESTful JSON API dan keamanan berlapis."
+      "demo": null,
+      "short": "Sistem inventaris berarsitektur MVC dengan layanan RESTful JSON API dan keamanan berlapis.",
+      "previews": [
+        {
+          "src": "assets/projects/pwl-api-get.webp",
+          "caption": "Pengujian endpoint RESTful JSON API (GET /api/read.php · 200 OK)",
+          "width": 1280,
+          "height": 720,
+          "contain": false
+        },
+        {
+          "src": "assets/projects/pwl-mvc.webp",
+          "caption": "Struktur direktori Custom MVC, PDO, dan SecurityHelper",
+          "width": 1095,
+          "height": 772,
+          "contain": true
+        }
+      ]
     },
     {
       "id": "djuara-coffee",
@@ -109,7 +141,7 @@
       "category": "web",
       "category_label": "Aplikasi Web & REST API",
       "title": "Sistem Informasi CRM & Kasir Multi-Cabang pada Djuara Coffee",
-      "context": "Pengelolaan Hubungan Pelanggan / CRM (Semester 3 — Kelas Unggulan)",
+      "context": "Pengelolaan Hubungan Pelanggan / CRM (Semester 3: Kelas Unggulan)",
       "desc": "Rancang bangun sistem CRM dan Point of Sale (POS) untuk jaringan kedai kopi dengan 4 outlet cabang. Mengelola database pelanggan terpusat, engine perhitungan poin loyalitas otomatis berdasarkan tier pembelanjaan, pencatatan transaksi kasir harian, serta perancangan skema relasional ERD dan sequence diagram alur transaksi.",
       "stack": [
         "PHP Native",
@@ -120,7 +152,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Sistem CRM dan kasir untuk jaringan kedai kopi 4 cabang dengan poin loyalitas otomatis."
+      "short": "Sistem CRM dan kasir untuk jaringan kedai kopi 4 cabang dengan poin loyalitas otomatis.",
+      "previews": [
+        {
+          "src": "assets/projects/djuara-erd.webp",
+          "caption": "Skema Entity Relationship Diagram (ERD) CRM dan membership pelanggan",
+          "width": 1280,
+          "height": 723,
+          "contain": true
+        },
+        {
+          "src": "assets/projects/djuara-bpmn.webp",
+          "caption": "Pemodelan proses bisnis POS multi-cabang dengan pembayaran tunai dan QRIS",
+          "width": 1280,
+          "height": 802,
+          "contain": true
+        }
+      ]
     },
     {
       "id": "penjualan-multimodul",
@@ -138,7 +186,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Aplikasi web ritel dengan 4 modul CRUD: penjualan, supplier, pegawai, dan kategori."
+      "short": "Aplikasi web ritel dengan 4 modul CRUD: penjualan, supplier, pegawai, dan kategori.",
+      "previews": [
+        {
+          "src": "assets/projects/penjualan-data.webp",
+          "caption": "Modul Data Barang: manajemen stok, harga, dan status relasional",
+          "width": 1280,
+          "height": 800,
+          "contain": false
+        },
+        {
+          "src": "assets/projects/penjualan-form.webp",
+          "caption": "Antarmuka form input barang dengan validasi dan kode otomatis",
+          "width": 1280,
+          "height": 800,
+          "contain": false
+        }
+      ]
     },
     {
       "id": "pt-alkes",
@@ -146,7 +210,7 @@
       "category": "ux",
       "category_label": "Analisis UML/BPMN & UI/UX",
       "title": "Analisis & Perancangan Sistem Informasi Jual Beli Alat Kesehatan pada PT. Bina Givensa",
-      "context": "APST (Semester 2) & APSIO (Semester 3 — Kelas Unggulan)",
+      "context": "APST (Semester 2) & APSIO (Semester 3: Kelas Unggulan)",
       "desc": "Kajian komprehensif analisis sistem rantai distribusi alat kesehatan medis. Memodelkan proses bisnis As-Is dan To-Be dengan standar notasi BPMN 2.0, menyusun spesifikasi kebutuhan sistem berbasis kerangka PIECES, serta merancang artefak diagram UML lengkap (Use Case, Activity, Sequence, dan Class Diagram).",
       "stack": [
         "BPMN 2.0 (Bizagi)",
@@ -156,7 +220,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Analisis dan perancangan sistem jual beli alat kesehatan memakai BPMN 2.0 dan UML."
+      "short": "Analisis dan perancangan sistem jual beli alat kesehatan memakai BPMN 2.0 dan UML.",
+      "previews": [
+        {
+          "src": "assets/projects/alkes-bpmn.webp",
+          "caption": "Pemodelan BPMN 2.0 proses bisnis distribusi alat kesehatan (To-Be)",
+          "width": 1280,
+          "height": 687,
+          "contain": true
+        },
+        {
+          "src": "assets/projects/alkes-uml.webp",
+          "caption": "UML Class Diagram lengkap untuk alur pengadaan, stok, dan faktur",
+          "width": 1280,
+          "height": 1137,
+          "contain": true
+        }
+      ]
     },
     {
       "id": "dpm-km-joins",
@@ -175,7 +255,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Redesain UI/UX situs DPM-KM UDINUS dengan metode UCD dan skor SUS 78.9."
+      "short": "Redesain UI/UX situs DPM-KM UDINUS dengan metode UCD dan skor SUS 78.9.",
+      "previews": [
+        {
+          "src": "assets/projects/dpmkm-ui.webp",
+          "caption": "Prototipe redesain antarmuka situs web DPM-KM UDINUS (skor SUS 78,9)",
+          "width": 1280,
+          "height": 617,
+          "contain": false
+        },
+        {
+          "src": "assets/projects/dpmkm-ucd.webp",
+          "caption": "Alur metodologi Heuristic Evaluation, User-Centered Design, dan SUS",
+          "width": 939,
+          "height": 759,
+          "contain": true
+        }
+      ]
     },
     {
       "id": "itil-audit",
@@ -194,7 +290,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Perancangan layanan TI berbasis ITIL v4 untuk PDAM Tirta Moedal dan simulasi ERP Odoo."
+      "short": "Perancangan layanan TI berbasis ITIL v4 untuk PDAM Tirta Moedal dan simulasi ERP Odoo.",
+      "previews": [
+        {
+          "src": "assets/projects/itil-strategy.webp",
+          "caption": "Dokumen Service Strategy dan pemetaan stakeholder PDAM Tirta Moedal",
+          "width": 732,
+          "height": 1035,
+          "contain": true
+        },
+        {
+          "src": "assets/projects/itil-rfc.webp",
+          "caption": "Formulir Request for Change (CR-TM-SI-2026-0031) dan keputusan CAB",
+          "width": 768,
+          "height": 1048,
+          "contain": true
+        }
+      ]
     },
     {
       "id": "renstra-iot",
@@ -213,7 +325,23 @@
       ],
       "github": null,
       "demo": null,
-      "short": "Blueprint perencanaan strategis SI e-commerce dan konsep digitalisasi Posyandu berbasis IoT."
+      "short": "Blueprint perencanaan strategis SI e-commerce dan konsep digitalisasi Posyandu berbasis IoT.",
+      "previews": [
+        {
+          "src": "assets/projects/renstra-bpmn.webp",
+          "caption": "Pemodelan BPMN proses pemesanan dan pengiriman pada analisis e-commerce",
+          "width": 1280,
+          "height": 724,
+          "contain": true
+        },
+        {
+          "src": "assets/projects/posyandu-kpi.webp",
+          "caption": "Target Key Performance Indicator 12 bulan digitalisasi Posyandu berbasis IoT",
+          "width": 1280,
+          "height": 720,
+          "contain": false
+        }
+      ]
     }
   ],
   "experience": {
@@ -226,7 +354,7 @@
     {
       "id": "cisa",
       "badge": "CISA",
-      "title": "CISA — Audit Sistem Informasi",
+      "title": "CISA: Audit Sistem Informasi",
       "sub": "Packt · Coursera",
       "folder": "CISA",
       "items": [
@@ -236,7 +364,8 @@
           "date": "14 Okt 2026",
           "code": "R0WJRU6VRCKS",
           "url": "https://coursera.org/verify/R0WJRU6VRCKS",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/R0WJRU6VRCKS.webp"
         },
         {
           "title": "Information Systems Auditing and Governance",
@@ -244,7 +373,8 @@
           "date": "14 Okt 2026",
           "code": "T92EH32V03CS",
           "url": "https://coursera.org/verify/T92EH32V03CS",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/T92EH32V03CS.webp"
         },
         {
           "title": "Systems Acquisition, Development and Implementation",
@@ -252,7 +382,8 @@
           "date": "16 Okt 2026",
           "code": "C72TDKTWOYHY",
           "url": "https://coursera.org/verify/C72TDKTWOYHY",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/C72TDKTWOYHY.webp"
         },
         {
           "title": "Information Systems Operations and Business Resiliency",
@@ -260,7 +391,8 @@
           "date": "16 Okt 2026",
           "code": "951XAIXFH40E",
           "url": "https://coursera.org/verify/951XAIXFH40E",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/951XAIXFH40E.webp"
         },
         {
           "title": "Protection of Information Assets",
@@ -268,7 +400,8 @@
           "date": "18 Okt 2026",
           "code": "NVAZ4BOB517K",
           "url": "https://coursera.org/verify/NVAZ4BOB517K",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/NVAZ4BOB517K.webp"
         },
         {
           "title": "CISA: Certified Information Systems Auditor (Specialization)",
@@ -276,14 +409,15 @@
           "date": "18 Okt 2026",
           "code": "JSNZDAE1VIHX",
           "url": "https://coursera.org/verify/specialization/JSNZDAE1VIHX",
-          "specialization": true
+          "specialization": true,
+          "image": "assets/certs/JSNZDAE1VIHX.webp"
         }
       ]
     },
     {
       "id": "cissp",
       "badge": "CISSP",
-      "title": "CISSP — Keamanan Informasi",
+      "title": "CISSP: Keamanan Informasi",
       "sub": "Infosec · Coursera",
       "folder": "CISSP",
       "items": [
@@ -293,7 +427,8 @@
           "date": "7 Okt 2026",
           "code": "04K5WNWUJA4B",
           "url": "https://coursera.org/verify/04K5WNWUJA4B",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/04K5WNWUJA4B.webp"
         },
         {
           "title": "CISSP Domain 2: Asset Security",
@@ -301,7 +436,8 @@
           "date": "8 Okt 2026",
           "code": "0XA077W2N4QD",
           "url": "https://coursera.org/verify/0XA077W2N4QD",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/0XA077W2N4QD.webp"
         },
         {
           "title": "CISSP Domain 3: Security Architecture and Engineering",
@@ -309,7 +445,8 @@
           "date": "11 Okt 2026",
           "code": "414I9NOCCBOW",
           "url": "https://coursera.org/verify/414I9NOCCBOW",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/414I9NOCCBOW.webp"
         },
         {
           "title": "CISSP Domain 4: Communication and Network Security",
@@ -317,7 +454,8 @@
           "date": "12 Okt 2026",
           "code": "XAZTWDZ42N4A",
           "url": "https://coursera.org/verify/XAZTWDZ42N4A",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/XAZTWDZ42N4A.webp"
         },
         {
           "title": "CISSP Domain 5: Identity and Access Management (IAM)",
@@ -325,7 +463,8 @@
           "date": "12 Okt 2026",
           "code": "GL2F0KE2SLAU",
           "url": "https://coursera.org/verify/GL2F0KE2SLAU",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/GL2F0KE2SLAU.webp"
         },
         {
           "title": "CISSP Domain 6: Security Assessment and Testing",
@@ -333,7 +472,8 @@
           "date": "12 Okt 2026",
           "code": "OHT94P7FFJ7R",
           "url": "https://coursera.org/verify/OHT94P7FFJ7R",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/OHT94P7FFJ7R.webp"
         },
         {
           "title": "CISSP Domain 7: Security Operations",
@@ -341,7 +481,8 @@
           "date": "12 Okt 2026",
           "code": "0F7B9HCA89LE",
           "url": "https://coursera.org/verify/0F7B9HCA89LE",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/0F7B9HCA89LE.webp"
         },
         {
           "title": "CISSP Domain 8: Software Development Security",
@@ -349,15 +490,17 @@
           "date": "12 Okt 2026",
           "code": "4UCPNY5LGYH0",
           "url": "https://coursera.org/verify/4UCPNY5LGYH0",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/4UCPNY5LGYH0.webp"
         },
         {
-          "title": "Certified Information Systems Security Professional — CISSP (Specialization)",
+          "title": "Certified Information Systems Security Professional: CISSP (Specialization)",
           "issuer": "Infosec · Coursera",
           "date": "12 Okt 2026",
           "code": "Y5ZOIG62VTDR",
           "url": "https://coursera.org/verify/specialization/Y5ZOIG62VTDR",
-          "specialization": true
+          "specialization": true,
+          "image": "assets/certs/Y5ZOIG62VTDR.webp"
         }
       ]
     },
@@ -374,7 +517,8 @@
           "date": "28 Sep 2026",
           "code": "JJK032VTQSS4",
           "url": "https://coursera.org/verify/JJK032VTQSS4",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/JJK032VTQSS4.webp"
         },
         {
           "title": "Pattern Discovery in Data Mining",
@@ -382,7 +526,8 @@
           "date": "29 Sep 2026",
           "code": "HIR3HZRRM6HK",
           "url": "https://coursera.org/verify/HIR3HZRRM6HK",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/HIR3HZRRM6HK.webp"
         },
         {
           "title": "Cluster Analysis in Data Mining",
@@ -390,7 +535,8 @@
           "date": "7 Okt 2026",
           "code": "H58AP4Y2UNFC",
           "url": "https://coursera.org/verify/H58AP4Y2UNFC",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/H58AP4Y2UNFC.webp"
         }
       ]
     },
@@ -407,7 +553,8 @@
           "date": "12 Apr 2026",
           "code": "MI8X78N3INB9",
           "url": "https://coursera.org/verify/MI8X78N3INB9",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/MI8X78N3INB9.webp"
         }
       ]
     },
@@ -424,7 +571,8 @@
           "date": "14 Mei 2026",
           "code": "2FUG2N7AUUF9",
           "url": "https://coursera.org/verify/2FUG2N7AUUF9",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/2FUG2N7AUUF9.webp"
         }
       ]
     },
@@ -441,7 +589,8 @@
           "date": "21 Okt 2026",
           "code": "6ONP0GNPNJ6J",
           "url": "https://coursera.org/verify/6ONP0GNPNJ6J",
-          "specialization": false
+          "specialization": false,
+          "image": "assets/certs/6ONP0GNPNJ6J.webp"
         }
       ]
     },
@@ -458,7 +607,8 @@
           "date": "Apr 2026",
           "code": null,
           "url": null,
-          "specialization": false
+          "specialization": false,
+          "image": null
         },
         {
           "title": "Enterprise Systems",
@@ -466,7 +616,8 @@
           "date": "Apr 2026",
           "code": null,
           "url": null,
-          "specialization": false
+          "specialization": false,
+          "image": null
         }
       ]
     }
