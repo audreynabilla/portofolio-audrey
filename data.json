@@ -21,9 +21,9 @@
       "detail": "Honors Class · Semesters 1 to 4 at FTC UDINUS"
     },
     {
-      "value": "21+",
+      "value": "24",
       "label": "Global Certifications",
-      "detail": "Verified Coursera & IBM credentials across audit, security, UX & data"
+      "detail": "Verified Coursera & IBM SkillsBuild credentials across audit, security, UX, AI & data"
     },
     {
       "value": "9",
@@ -424,7 +424,6 @@
         {
           "title": "Governance and Management of IT",
           "issuer": "Packt · Coursera",
-          "date": "14 Oct 2026",
           "code": "R0WJRU6VRCKS",
           "url": "https://coursera.org/verify/R0WJRU6VRCKS",
           "specialization": false,
@@ -433,7 +432,6 @@
         {
           "title": "Information Systems Auditing and Governance",
           "issuer": "Packt · Coursera",
-          "date": "14 Oct 2026",
           "code": "T92EH32V03CS",
           "url": "https://coursera.org/verify/T92EH32V03CS",
           "specialization": false,
@@ -442,7 +440,6 @@
         {
           "title": "Systems Acquisition, Development and Implementation",
           "issuer": "Packt · Coursera",
-          "date": "16 Oct 2026",
           "code": "C72TDKTWOYHY",
           "url": "https://coursera.org/verify/C72TDKTWOYHY",
           "specialization": false,
@@ -451,7 +448,6 @@
         {
           "title": "Information Systems Operations and Business Resiliency",
           "issuer": "Packt · Coursera",
-          "date": "16 Oct 2026",
           "code": "951XAIXFH40E",
           "url": "https://coursera.org/verify/951XAIXFH40E",
           "specialization": false,
@@ -460,7 +456,6 @@
         {
           "title": "Protection of Information Assets",
           "issuer": "Packt · Coursera",
-          "date": "18 Oct 2026",
           "code": "NVAZ4BOB517K",
           "url": "https://coursera.org/verify/NVAZ4BOB517K",
           "specialization": false,
@@ -469,7 +464,6 @@
         {
           "title": "CISA: Certified Information Systems Auditor (Specialization)",
           "issuer": "Packt · Coursera",
-          "date": "18 Oct 2026",
           "code": "JSNZDAE1VIHX",
           "url": "https://coursera.org/verify/specialization/JSNZDAE1VIHX",
           "specialization": true,
@@ -487,7 +481,6 @@
         {
           "title": "CISSP Domain 1: Security and Risk Management",
           "issuer": "Infosec · Coursera",
-          "date": "7 Oct 2026",
           "code": "04K5WNWUJA4B",
           "url": "https://coursera.org/verify/04K5WNWUJA4B",
           "specialization": false,
@@ -496,7 +489,6 @@
         {
           "title": "CISSP Domain 2: Asset Security",
           "issuer": "Infosec · Coursera",
-          "date": "8 Oct 2026",
           "code": "0XA077W2N4QD",
           "url": "https://coursera.org/verify/0XA077W2N4QD",
           "specialization": false,
@@ -505,7 +497,6 @@
         {
           "title": "CISSP Domain 3: Security Architecture and Engineering",
           "issuer": "Infosec · Coursera",
-          "date": "11 Oct 2026",
           "code": "414I9NOCCBOW",
           "url": "https://coursera.org/verify/414I9NOCCBOW",
           "specialization": false,
@@ -514,7 +505,6 @@
         {
           "title": "CISSP Domain 4: Communication and Network Security",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "XAZTWDZ42N4A",
           "url": "https://coursera.org/verify/XAZTWDZ42N4A",
           "specialization": false,
@@ -523,7 +513,6 @@
         {
           "title": "CISSP Domain 5: Identity and Access Management (IAM)",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "GL2F0KE2SLAU",
           "url": "https://coursera.org/verify/GL2F0KE2SLAU",
           "specialization": false,
@@ -532,7 +521,6 @@
         {
           "title": "CISSP Domain 6: Security Assessment and Testing",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "OHT94P7FFJ7R",
           "url": "https://coursera.org/verify/OHT94P7FFJ7R",
           "specialization": false,
@@ -541,7 +529,6 @@
         {
           "title": "CISSP Domain 7: Security Operations",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "0F7B9HCA89LE",
           "url": "https://coursera.org/verify/0F7B9HCA89LE",
           "specialization": false,
@@ -550,7 +537,6 @@
         {
           "title": "CISSP Domain 8: Software Development Security",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "4UCPNY5LGYH0",
           "url": "https://coursera.org/verify/4UCPNY5LGYH0",
           "specialization": false,
@@ -559,7 +545,6 @@
         {
           "title": "Certified Information Systems Security Professional: CISSP (Specialization)",
           "issuer": "Infosec · Coursera",
-          "date": "12 Oct 2026",
           "code": "Y5ZOIG62VTDR",
           "url": "https://coursera.org/verify/specialization/Y5ZOIG62VTDR",
           "specialization": true,
@@ -577,7 +562,6 @@
         {
           "title": "Data Visualization",
           "issuer": "University of Illinois Urbana-Champaign",
-          "date": "28 Sep 2026",
           "code": "JJK032VTQSS4",
           "url": "https://coursera.org/verify/JJK032VTQSS4",
           "specialization": false,
@@ -586,7 +570,6 @@
         {
           "title": "Pattern Discovery in Data Mining",
           "issuer": "University of Illinois Urbana-Champaign",
-          "date": "29 Sep 2026",
           "code": "HIR3HZRRM6HK",
           "url": "https://coursera.org/verify/HIR3HZRRM6HK",
           "specialization": false,
@@ -595,7 +578,6 @@
         {
           "title": "Cluster Analysis in Data Mining",
           "issuer": "University of Illinois Urbana-Champaign",
-          "date": "7 Oct 2026",
           "code": "H58AP4Y2UNFC",
           "url": "https://coursera.org/verify/H58AP4Y2UNFC",
           "specialization": false,
@@ -613,7 +595,6 @@
         {
           "title": "Data Integration, Data Storage, & Data Migration",
           "issuer": "SkillUp · Coursera",
-          "date": "12 Apr 2026",
           "code": "MI8X78N3INB9",
           "url": "https://coursera.org/verify/MI8X78N3INB9",
           "specialization": false,
@@ -631,7 +612,6 @@
         {
           "title": "Foundations of User Experience (UX) Design",
           "issuer": "Google · Coursera",
-          "date": "14 May 2026",
           "code": "2FUG2N7AUUF9",
           "url": "https://coursera.org/verify/2FUG2N7AUUF9",
           "specialization": false,
@@ -649,7 +629,6 @@
         {
           "title": "Python for Data Science, AI & Development",
           "issuer": "IBM · Coursera",
-          "date": "21 Oct 2026",
           "code": "6ONP0GNPNJ6J",
           "url": "https://coursera.org/verify/6ONP0GNPNJ6J",
           "specialization": false,
@@ -658,29 +637,35 @@
       ]
     },
     {
-      "id": "enterprise",
-      "badge": "EA",
-      "title": "Enterprise Systems & Architecture",
-      "sub": "EDUCBA · University of Minnesota · Coursera",
-      "folder": "(belum ada file)",
+      "id": "ibm-skillsbuild",
+      "badge": "IBM",
+      "title": "IBM SkillsBuild: Generative AI & Agents",
+      "sub": "IBM SkillsBuild",
+      "folder": "IBM",
       "items": [
         {
-          "title": "TOGAF 10 Foundation",
-          "issuer": "EDUCBA · Coursera",
-          "date": "Apr 2026",
-          "code": null,
+          "title": "Introduction to Large Language Models",
+          "issuer": "IBM SkillsBuild",
+          "code": "ALM-COURSE_4058915",
           "url": null,
           "specialization": false,
-          "image": null
+          "image": "assets/certs/IBM-LLM.webp"
         },
         {
-          "title": "Enterprise Systems",
-          "issuer": "University of Minnesota · Coursera",
-          "date": "Apr 2026",
-          "code": null,
+          "title": "Intelligent by Design: Build an AI Agent",
+          "issuer": "IBM SkillsBuild",
+          "code": "ALM-COURSE_3946359",
           "url": null,
           "specialization": false,
-          "image": null
+          "image": "assets/certs/IBM-AGENT.webp"
+        },
+        {
+          "title": "Lab: Troubleshoot Your Code Using IBM Bob",
+          "issuer": "IBM SkillsBuild",
+          "code": "ALM-COURSE_4071307",
+          "url": null,
+          "specialization": false,
+          "image": "assets/certs/IBM-BOB.webp"
         }
       ]
     }

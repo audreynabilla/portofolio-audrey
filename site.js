@@ -95,16 +95,86 @@
     window.addEventListener('resize', restPill);
   }
 
-  /* ---------- Slide active state (Navbar + Right Slide Rail) ---------- */
+  /* ---------- Smooth anchor scroll on explicit navigation clicks ---------- */
+  $$('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = $(id);
+      if (!target) return;
+      e.preventDefault();
+      if (menu && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        openBtn.setAttribute('aria-expanded', false);
+        menu.setAttribute('aria-hidden', true);
+        syncOverlayLock();
+      }
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  /* ---------- Slide active state (Navbar + Right Slide Rail) + Full-Slide Wheel Stepper ---------- */
   var slides = $$('.slide-section');
   var railDots = $$('.rail-dot');
   var mmLinks = $$('.mm-link');
+  var desktopSlideQuery = window.matchMedia('(min-width: 981px) and (min-height: 700px)');
+  var currentSlideIdx = 0;
+  var wheelLockUntil = 0;
+
+  function goToSlide(idx) {
+    if (!slides.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    currentSlideIdx = idx;
+    var targetY = slides[idx].offsetTop;
+    window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function nearestSlideIndex() {
+    var y = window.scrollY || 0;
+    var best = 0;
+    var bestDist = Infinity;
+    for (var i = 0; i < slides.length; i++) {
+      var dist = Math.abs(slides[i].offsetTop - y);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    }
+    return best;
+  }
+
+  window.addEventListener('wheel', function (e) {
+    if (!desktopSlideQuery.matches || document.body.classList.contains('lock')) return;
+    if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now < wheelLockUntil) return;
+    wheelLockUntil = now + 620;
+    var cur = nearestSlideIndex();
+    var dir = e.deltaY > 0 ? 1 : -1;
+    goToSlide(cur + dir);
+  }, { passive: false });
+
+  document.addEventListener('keydown', function (e) {
+    if (!desktopSlideQuery.matches || document.body.classList.contains('lock')) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      goToSlide(nearestSlideIndex() + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      goToSlide(nearestSlideIndex() - 1);
+    }
+  });
 
   if ('IntersectionObserver' in window && slides.length) {
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var id = e.target.id;
+        for (var i = 0; i < slides.length; i++) {
+          if (slides[i] === e.target) { currentSlideIdx = i; break; }
+        }
         links.forEach(function (a) {
           var on = a.getAttribute('href') === '#' + id;
           a.classList.toggle('active', on);
@@ -201,33 +271,35 @@
     });
   }
 
-  /* ---------- SLIDE 3: What I've Learned (4 Pillars -> Blur Featured Project Modal) ---------- */
+  /* ---------- Unified Blurred Project Modal (Core Competencies + Works) ---------- */
   var portfolioDataEl = $('#portfolio-data');
   var portfolioData = portfolioDataEl ? JSON.parse(portfolioDataEl.textContent) : { pillars: [], projects: [], certificates: [] };
   var projectsById = {};
   (portfolioData.projects || []).forEach(function (p) { projectsById[p.id] = p; });
 
-  var pillarDlg = $('#pillar-dlg');
-  var pillarKicker = $('.dlg-kicker', pillarDlg);
-  var pillarTitle = $('.dlg-title', pillarDlg);
-  var pillarSub = $('.dlg-sub', pillarDlg);
-  var pillarBody = $('.pillar-modal-body', pillarDlg);
-  var lastPillarBtn = null;
-  var currentPillarIdx = 0;
+  var projDlg = $('#project-dlg');
+  var projKicker = $('.dlg-kicker', projDlg);
+  var projTitle = $('.dlg-title', projDlg);
+  var projSub = $('.dlg-sub', projDlg);
+  var projBody = $('.pillar-modal-body', projDlg);
+  var lastProjTrigger = null;
+  var projNav = { list: [], index: 0, mode: 'works', label: 'All Works' };
 
-  function openPillarModal(idx, triggerBtn) {
-    var pillars = portfolioData.pillars || [];
-    var pil = pillars[idx];
-    if (!pil || !pillarDlg) return;
-    currentPillarIdx = idx;
-    if (triggerBtn) lastPillarBtn = triggerBtn;
+  function renderProjectModal() {
+    var entry = projNav.list[projNav.index];
+    if (!entry || !projDlg) return;
+    var proj = entry.project || entry;
+    var total = projNav.list.length;
+    var idx = projNav.index;
 
-    var proj = projectsById[pil.featured_project_id];
-    if (!proj) return;
-
-    pillarKicker.textContent = 'Pillar ' + pil.num + ' · Featured Project';
-    pillarTitle.textContent = proj.title;
-    pillarSub.textContent = pil.title + ' · ' + proj.context;
+    if (projNav.mode === 'pillar' && entry.pillar) {
+      projKicker.textContent = 'Pillar ' + entry.pillar.num + ' · Featured Project (' + (idx + 1) + ' / ' + total + ')';
+      projSub.textContent = entry.pillar.title + ' · ' + proj.context;
+    } else {
+      projKicker.textContent = projNav.label + ' · ' + (idx + 1) + ' / ' + total;
+      projSub.textContent = proj.context;
+    }
+    projTitle.textContent = proj.title;
 
     var shotsHtml = (proj.previews || []).map(function (sh) {
       var cls = sh.contain ? 'shot-btn shot-contain' : 'shot-btn';
@@ -250,111 +322,130 @@
         '</a>'
       : '<span class="no-repo">Academic case study archive.</span>';
 
-    var prevDis = idx === 0 ? ' disabled' : '';
-    var nextDis = idx === pillars.length - 1 ? ' disabled' : '';
+    var prevDis = idx <= 0 ? ' disabled' : '';
+    var nextDis = idx >= total - 1 ? ' disabled' : '';
 
-    pillarBody.innerHTML =
+    projBody.innerHTML =
       '<div class="pm-shots">' + shotsHtml + '</div>' +
       '<p class="ed-project-desc">' + escHtml(proj.desc) + '</p>' +
       '<div class="ed-tags">' + tagsHtml + '</div>' +
       '<div class="pm-foot">' +
         '<div>' + repoHtml + '</div>' +
-        '<div class="cert-nav-row" style="min-width:230px">' +
-          '<button type="button" class="cert-nav-btn pm-nav" data-dir="-1"' + prevDis + '>← Prev Pillar</button>' +
-          '<button type="button" class="cert-nav-btn pm-nav" data-dir="1"' + nextDis + '>Next Pillar →</button>' +
+        '<div class="pm-nav-wrap">' +
+          '<span class="pm-nav-pos">' + (idx + 1) + ' / ' + total + '</span>' +
+          '<button type="button" class="cert-nav-btn pm-nav" data-dir="-1"' + prevDis + '>← Previous Project</button>' +
+          '<button type="button" class="cert-nav-btn pm-nav" data-dir="1"' + nextDis + '>Next Project →</button>' +
         '</div>' +
       '</div>';
 
-    $$('.shot-btn', pillarBody).forEach(function (sb) {
+    $$('.shot-btn', projBody).forEach(function (sb) {
       sb.addEventListener('click', function () {
         openLightbox(sb.getAttribute('data-src'), sb.getAttribute('data-cap'), sb.getAttribute('data-cap'), sb);
       });
     });
 
-    $$('.pm-nav', pillarBody).forEach(function (nb) {
+    $$('.pm-nav', projBody).forEach(function (nb) {
       nb.addEventListener('click', function () {
         var dir = parseInt(nb.getAttribute('data-dir'), 10);
-        openPillarModal(currentPillarIdx + dir);
+        var nextIdx = projNav.index + dir;
+        if (nextIdx < 0 || nextIdx >= projNav.list.length) return;
+        projNav.index = nextIdx;
+        renderProjectModal();
       });
     });
 
-    pillarBody.scrollTop = 0;
-    if (!pillarDlg.open) {
-      if (pillarDlg.showModal) pillarDlg.showModal(); else pillarDlg.setAttribute('open', '');
+    projBody.scrollTop = 0;
+    if (!projDlg.open) {
+      if (projDlg.showModal) projDlg.showModal(); else projDlg.setAttribute('open', '');
     }
     syncOverlayLock();
   }
 
-  function closePillarDlg() {
-    if (!pillarDlg || !pillarDlg.open) return;
-    if (reduce) { pillarDlg.close(); return; }
-    pillarDlg.classList.add('closing');
-    setTimeout(function () { pillarDlg.classList.remove('closing'); pillarDlg.close(); }, 210);
+  function openPillarModal(idx, triggerBtn) {
+    var list = (portfolioData.pillars || []).map(function (pil) {
+      return { pillar: pil, project: projectsById[pil.featured_project_id] };
+    }).filter(function (entry) { return !!entry.project; });
+    if (!list[idx]) return;
+    lastProjTrigger = triggerBtn || null;
+    projNav = { list: list, index: idx, mode: 'pillar', label: 'Core Competencies' };
+    renderProjectModal();
   }
 
-  if (pillarDlg) {
+  function closeProjDlg() {
+    if (!projDlg || !projDlg.open) return;
+    if (reduce) { projDlg.close(); return; }
+    projDlg.classList.add('closing');
+    setTimeout(function () { projDlg.classList.remove('closing'); projDlg.close(); }, 210);
+  }
+
+  if (projDlg) {
     $$('.pillar-card').forEach(function (card) {
       card.addEventListener('click', function () {
         var idx = parseInt(card.getAttribute('data-pillar-index'), 10);
         openPillarModal(idx, card);
       });
     });
-    $('.dlg-close', pillarDlg).addEventListener('click', closePillarDlg);
-    pillarDlg.addEventListener('cancel', function (e) { e.preventDefault(); closePillarDlg(); });
-    pillarDlg.addEventListener('click', function (e) { if (e.target === pillarDlg) closePillarDlg(); });
-    pillarDlg.addEventListener('close', function () {
+    $('.dlg-close', projDlg).addEventListener('click', closeProjDlg);
+    projDlg.addEventListener('cancel', function (e) { e.preventDefault(); closeProjDlg(); });
+    projDlg.addEventListener('click', function (e) { if (e.target === projDlg) closeProjDlg(); });
+    projDlg.addEventListener('close', function () {
       syncOverlayLock();
-      if (lastPillarBtn) lastPillarBtn.focus({ preventScroll: true });
+      if (lastProjTrigger) lastProjTrigger.focus({ preventScroll: true });
+    });
+    projDlg.addEventListener('keydown', function (e) {
+      if (lb && lb.open) return;
+      if (e.key === 'ArrowLeft' && projNav.index > 0) {
+        e.preventDefault();
+        projNav.index -= 1;
+        renderProjectModal();
+      } else if (e.key === 'ArrowRight' && projNav.index < projNav.list.length - 1) {
+        e.preventDefault();
+        projNav.index += 1;
+        renderProjectModal();
+      }
     });
   }
 
-  /* ---------- SLIDE 4: What I've Built (3 cards/row, downward expand only) ---------- */
-  var projs = $$('.proj');
+  /* ---------- SLIDE 4: What I've Built (3x3 Grid -> Blur Project Modal w/ Category Prev/Next) ---------- */
+  var activeCat = 'all';
+  var activeCatLabel = 'All Works';
+  var projCards = $$('.proj-card');
+  var catBtns = $$('.cat-btn');
 
-  function setProjState(p, open) {
-    var btn = $('.proj-trigger', p);
-    var body = $('.proj-body', p);
-    var label = $('.proj-toggle span', p);
-    p.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-    body.setAttribute('aria-hidden', !open);
-    label.textContent = open ? 'Close details' : 'View details';
+  function openWorkModal(projId, triggerBtn) {
+    var filtered = (portfolioData.projects || []).filter(function (p) {
+      return activeCat === 'all' || p.category === activeCat;
+    });
+    var idx = -1;
+    for (var i = 0; i < filtered.length; i++) {
+      if (filtered[i].id === projId) { idx = i; break; }
+    }
+    if (idx === -1) return;
+    lastProjTrigger = triggerBtn || null;
+    projNav = { list: filtered, index: idx, mode: 'works', label: activeCatLabel };
+    renderProjectModal();
   }
 
-  projs.forEach(function (p) {
-    var btn = $('.proj-trigger', p);
-    btn.addEventListener('click', function () {
-      var willOpen = !p.classList.contains('open');
-      projs.forEach(function (o) {
-        if (o !== p && o.classList.contains('open')) setProjState(o, false);
-      });
-      setProjState(p, willOpen);
-      if (willOpen) {
-        setTimeout(function () {
-          var rect = p.getBoundingClientRect();
-          if (rect.top < 24) {
-            window.scrollTo({ top: window.scrollY + rect.top - 24, behavior: reduce ? 'auto' : 'smooth' });
-          }
-        }, 120);
-      }
+  projCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      openWorkModal(card.getAttribute('data-project-id'), card);
     });
   });
 
-  var catBtns = $$('.cat-btn');
   catBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       catBtns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', false); });
       b.classList.add('active'); b.setAttribute('aria-pressed', true);
-      var cat = b.getAttribute('data-cat');
+      activeCat = b.getAttribute('data-cat') || 'all';
+      activeCatLabel = b.getAttribute('data-label') || 'All Works';
       var n = 0;
-      projs.forEach(function (p) {
-        if (p.classList.contains('open')) setProjState(p, false);
-        var show = cat === 'all' || p.getAttribute('data-cat') === cat;
-        p.hidden = !show;
+      projCards.forEach(function (c) {
+        var show = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+        c.hidden = !show;
         if (show) {
-          p.classList.remove('pop'); void p.offsetWidth;
-          p.style.setProperty('--d', (n++ * 50) + 'ms');
-          p.classList.add('pop');
+          c.classList.remove('pop'); void c.offsetWidth;
+          c.style.setProperty('--d', (n++ * 45) + 'ms');
+          c.classList.add('pop');
         }
       });
     });
@@ -404,9 +495,7 @@
       btn.style.setProperty('--i', idx);
 
       var numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      var mediaHtml = item.image
-        ? '<img src="' + escHtml(item.image) + '" alt="' + escHtml(item.title) + '" width="1100" height="850" loading="lazy">'
-        : '<div class="cert-thumb-paper"><span>Course Archive</span><strong>' + escHtml(item.title) + '</strong><em>' + escHtml(item.issuer) + ' · ' + escHtml(item.date) + '</em></div>';
+      var mediaHtml = '<img src="' + escHtml(item.image) + '" alt="' + escHtml(item.title) + '" width="1100" height="850" loading="lazy">';
       var specBadge = item.specialization ? '<span class="cert-thumb-spec">Specialization</span>' : '';
 
       btn.innerHTML =
@@ -436,29 +525,20 @@
     detailKicker.textContent = currentGroup.title + (item.specialization ? ' · Specialization' : '');
     detailTitle.textContent = item.title;
 
-    if (item.image) {
-      detailMedia.innerHTML = '<img src="' + escHtml(item.image) + '" alt="Certificate ' + escHtml(item.title) + '" width="1100" height="850">';
-    } else {
-      detailMedia.innerHTML =
-        '<div class="cert-detail-paper">' +
-          '<span>Credential Archive</span>' +
-          '<strong>' + escHtml(item.title) + '</strong>' +
-          '<em>' + escHtml(item.issuer) + ' · ' + escHtml(item.date) + '</em>' +
-        '</div>';
-    }
+    detailMedia.innerHTML = '<img src="' + escHtml(item.image) + '" alt="Certificate ' + escHtml(item.title) + '" width="1100" height="850">';
 
     detailMeta.innerHTML =
       '<dt>Issuer</dt><dd>' + escHtml(item.issuer) + '</dd>' +
-      '<dt>Issued</dt><dd>' + escHtml(item.date) + '</dd>' +
-      '<dt>Credential ID</dt><dd>' + escHtml(item.code || 'Not yet issued') + '</dd>' +
+      '<dt>Credential ID</dt><dd>' + escHtml(item.code || 'Verified Archive') + '</dd>' +
       '<dt>Type</dt><dd>' + (item.specialization ? 'Specialization' : 'Course Certificate') + '</dd>';
 
+    var verifyLabel = item.url && item.url.indexOf('coursera.org') !== -1 ? 'Verify on Coursera' : 'Verify Credential';
     var verifyHtml = item.url
       ? '<a class="verify-btn" href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span>Verify on Coursera</span>' +
+          '<span>' + verifyLabel + '</span>' +
           '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '</a>'
-      : '<div class="no-link-box">Verification URL is not yet available for this credential.</div>';
+      : '<div class="no-link-box">Issued via ' + escHtml(item.issuer) + ' (Adobe Learning Manager).</div>';
 
     var prevDisabled = idx === 0 ? ' disabled' : '';
     var nextDisabled = idx === total - 1 ? ' disabled' : '';
