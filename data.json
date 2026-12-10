@@ -1,32 +1,61 @@
 {
   "name": "Audrey Nabilla Laksono",
-  "program": "S1 Sistem Informasi",
+  "cover_title": "Engineering Clarity in Systems",
+  "cover_subtitle": "Audrey Nabilla Laksono · Information Systems, Software Engineering, Data Analytics & IT Governance",
+  "program": "Information Systems (S1)",
+  "faculty": "Faculty of Intelligent Technology (FTC)",
   "university": "Universitas Dian Nuswantoro (UDINUS) Semarang",
-  "status": "Semester 5 · Kelas Unggulan",
-  "tagline": "Menyelaraskan kebutuhan manusia, proses bisnis, dan rekayasa kode ke dalam aplikasi web berarsitektur MVC, riset UI/UX tervalidasi statistik, tata kelola enterprise, serta analitika data.",
-  "email": "112202407171@mhs.dinus.ac.id",
+  "status": "5th Semester · Honors Class",
+  "tagline": "An undergraduate Information Systems student at the Faculty of Intelligent Technology (FTC), Universitas Dian Nuswantoro, based in Semarang, Indonesia. I focus on turning operational and user needs into structured MVC web applications, validated UI/UX designs, machine learning workflows, and IT governance frameworks.",
+  "email": "audreynabilla06@gmail.com",
+  "phone": "+62 812-2674-9514",
   "github": "https://github.com/audreynabilla",
   "github_handle": "audreynabilla",
-  "location": "Semarang, Jawa Tengah, Indonesia",
+  "location": "Semarang, Central Java, Indonesia",
+  "cv_url": "assets/CV_Audrey_Nabilla_Laksono.pdf",
+  "portrait": "assets/audrey-portrait.webp",
+  "milestones": [
+    {
+      "value": "3.84 / 4.00",
+      "label": "Cumulative GPA",
+      "detail": "Honors Class · Semesters 1 to 4 at FTC UDINUS"
+    },
+    {
+      "value": "21+",
+      "label": "Global Certifications",
+      "detail": "Verified Coursera & IBM credentials across audit, security, UX & data"
+    },
+    {
+      "value": "9",
+      "label": "Systems & Data Case Studies",
+      "detail": "Web MVC/API apps, ML ROC-AUC 0.83, UI/UX SUS 78.9 & ITIL v4"
+    },
+    {
+      "value": "4",
+      "label": "Core IS Disciplines",
+      "detail": "Web Engineering, Business Analysis, Data Science & IT Governance"
+    }
+  ],
   "pillars": [
     {
       "num": "01",
-      "title": "Rekayasa Perangkat Lunak Web",
-      "courses": "PWD · PWL · Konsep Basis Data · CRM",
-      "desc": "Merancang dan mengimplementasikan aplikasi web dari skema relasional MySQL hingga antarmuka pengguna. Berbasis PHP Native OOP dengan pemisahan Model-View-Controller (MVC), abstraksi basis data PDO, autentikasi sesi dengan hashing kata sandi, serta penyediaan endpoint JSON RESTful API.",
+      "title": "Web Software Engineering",
+      "courses": "Web Basics · Advanced Web · Database Systems · CRM",
+      "desc": "Building full-stack web applications from relational MySQL schemas to clean user interfaces using PHP Native OOP, custom Model-View-Controller (MVC) routing, PDO database abstraction, Bcrypt session authentication, and JSON RESTful APIs.",
       "stack": [
         "PHP 7.4+ OOP",
         "Custom MVC",
         "MySQL / MariaDB PDO",
         "RESTful JSON API",
         "Apache .htaccess"
-      ]
+      ],
+      "featured_project_id": "pawspa"
     },
     {
       "num": "02",
-      "title": "Analisis Sistem, Proses Bisnis & UI/UX",
-      "courses": "APST · APSIO · IMK · Literasi Informasi",
-      "desc": "Menganalisis kebutuhan fungsional dan operasional organisasi, memodelkan alur kerja sistem menggunakan BPMN 2.0 dan UML komprehensif, serta merancang antarmuka berbasis User-Centered Design (UCD) yang divalidasi statistik dengan System Usability Scale (SUS) dan 10 Heuristik Nielsen.",
+      "title": "Systems Analysis, Business Processes & UI/UX",
+      "courses": "Structured Systems · Object-Oriented Systems · HCI · Information Literacy",
+      "desc": "Translating organizational workflows into clear functional requirements using BPMN 2.0 and UML diagrams, paired with User-Centered Design (UCD) prototypes evaluated through Nielsen's 10 Heuristics and System Usability Scale (SUS) testing.",
       "stack": [
         "BPMN 2.0 (Bizagi)",
         "UML Suite",
@@ -34,34 +63,37 @@
         "Heuristic Evaluation",
         "SUS Testing",
         "IBM SPSS"
-      ]
+      ],
+      "featured_project_id": "dpm-km-joins"
     },
     {
       "num": "03",
-      "title": "Sains Data, Statistika & Riset Operasi",
-      "courses": "Statistika Bisnis · Riset Operasi · Analitika Data · Data Mining",
-      "desc": "Mengolah dataset bisnis dan operasional melalui teknik clustering, klasifikasi, optimasi alokasi sumber daya dengan Linear Programming (Simplex), serta pemodelan rantai pasok berbasis SCOR. Menerjemahkan data mentah menjadi keputusan terukur.",
+      "title": "Data Science, Statistics & Operations Research",
+      "courses": "Business Statistics · Operations Research · Data Analytics · Data Mining",
+      "desc": "Preparing and modeling operational datasets through classification, K-Means clustering, data quality profiling, and optimization methods such as Linear Programming (Simplex) and SCOR supply chain evaluation to support measurable decisions.",
       "stack": [
-        "Data Mining",
-        "Cluster Analysis",
+        "Python (Scikit-Learn)",
+        "Decision Tree & Random Forest",
+        "K-Means Clustering",
         "Linear Programming",
-        "SCOR Framework",
-        "Statistika Inferensial"
-      ]
+        "Inferential Statistics"
+      ],
+      "featured_project_id": "ml-pregnancy"
     },
     {
       "num": "04",
-      "title": "Tata Kelola TI, Audit & Enterprise",
-      "courses": "IT Governance · Audit SI · TKMLTI · Manajemen Inovasi",
-      "desc": "Mengevaluasi keselarasan strategi bisnis dan TI menggunakan kerangka kerja COBIT 2019, merancang katalog layanan dan Service Level Agreement berbasis ITIL v4, serta menilai kepatuhan dan risiko keamanan informasi merujuk pada standar ISO/IEC 27001 dan COSO.",
+      "title": "IT Governance, Audit & Enterprise Systems",
+      "courses": "IT Governance · IS Audit · IT Service Management · Digital Transformation",
+      "desc": "Evaluating alignment between business strategy and technology using COBIT 5 / 2019, designing ITIL v4 service catalogues, SLAs, and Request for Change workflows, and assessing information security controls against ISO/IEC 27001 and COSO.",
       "stack": [
-        "COBIT 2019",
+        "COBIT 5 & 2019",
         "ITIL v4",
         "ISO/IEC 27001",
-        "COSO Internal Control",
-        "ERP Odoo",
+        "COSO Control",
+        "Odoo ERP",
         "Ward & Peppard"
-      ]
+      ],
+      "featured_project_id": "itil-audit"
     }
   ],
   "projects": [
@@ -69,31 +101,31 @@
       "id": "pawspa",
       "num": "01",
       "category": "web",
-      "category_label": "Aplikasi Web & REST API",
-      "title": "PawSpa: Sistem Reservasi & Manajemen Layanan Grooming Hewan",
-      "context": "Pemrograman Web Lanjut (Semester 4) · Proyek Akhir Kelompok 7",
-      "desc": "Aplikasi web reservasi perawatan hewan peliharaan (anjing dan kucing) yang dibangun menggunakan arsitektur Model-View-Controller (MVC) dengan PHP Native OOP dan MySQL. Mendukung alur lengkap dua peran: pelanggan dapat memilih paket layanan, mengunggah foto hewan serta bukti transfer pembayaran, dan memantau status reservasi secara real-time; administrator mengelola katalog paket, memverifikasi bukti transaksi, dan memantau laporan layanan.",
+      "category_label": "Web Apps & REST API",
+      "title": "PawSpa: Pet Grooming Reservation & Service Management",
+      "context": "Advanced Web Programming (Semester 4) · Group 7 Final Project",
+      "desc": "A dual-role web reservation system for cat and dog grooming built on custom PHP Native OOP MVC architecture and MySQL. Customers can browse grooming packages, upload pet photos and transfer receipts, and track booking status, while administrators manage service catalogues, verify payments, and monitor daily schedules.",
       "stack": [
         "PHP 7.4+ OOP",
         "Custom MVC",
         "MySQL / MariaDB",
-        "Apache .htaccess Rewrite",
+        "Apache .htaccess",
         "Multi-Role Auth"
       ],
       "github": "https://github.com/audreynabilla/UAS-kelompok-7",
       "demo": null,
-      "short": "Aplikasi web reservasi grooming hewan peliharaan dengan dua peran: pelanggan dan administrator.",
+      "short": "Dual-role pet grooming booking platform with customer tracking and an admin verification dashboard.",
       "previews": [
         {
           "src": "assets/projects/pawspa-catalog.webp",
-          "caption": "Antarmuka pelanggan: katalog layanan grooming dan reservasi",
+          "caption": "Customer landing view: grooming service highlights and booking entry",
           "width": 1280,
           "height": 800,
           "contain": false
         },
         {
           "src": "assets/projects/pawspa-admin.webp",
-          "caption": "Dashboard administrator: ringkasan statistik dan verifikasi booking",
+          "caption": "Administrator dashboard: daily booking summary and status management",
           "width": 1280,
           "height": 800,
           "contain": false
@@ -104,31 +136,31 @@
       "id": "pwl-crud",
       "num": "02",
       "category": "web",
-      "category_label": "Aplikasi Web & REST API",
-      "title": "Sistem Manajemen Inventaris Berbasis MVC & Layanan RESTful JSON API",
-      "context": "Pemrograman Web Lanjut (Semester 4) · Proyek Individu (A12.2024.07171)",
-      "desc": "Sistem inventaris terstruktur dengan arsitektur MVC murni berbasis PHP PDO. Mengintegrasikan lapisan RESTful API JSON lengkap (GET, POST, PUT, DELETE) untuk interoperabilitas antar-aplikasi, SecurityHelper untuk sanitasi XSS/CSRF, serta hashing password menggunakan algoritma BCRYPT.",
+      "category_label": "Web Apps & REST API",
+      "title": "MVC Inventory System & RESTful JSON API Service",
+      "context": "Advanced Web Programming (Semester 4) · Individual Project (A12.2024.07171)",
+      "desc": "A structured inventory application built with pure PHP PDO and custom MVC separation. Provides complete RESTful JSON endpoints (GET, POST, PUT, DELETE) for data interoperability, paired with a dedicated SecurityHelper for XSS/CSRF sanitization and Bcrypt password hashing.",
       "stack": [
         "PHP PDO",
-        "Arsitektur MVC",
+        "MVC Architecture",
         "RESTful JSON API",
-        "SecurityHelper Sanitizer",
+        "XSS/CSRF Sanitizer",
         "Bcrypt Hashing"
       ],
       "github": "https://github.com/audreynabilla/pwl-crud-07171",
       "demo": null,
-      "short": "Sistem inventaris berarsitektur MVC dengan layanan RESTful JSON API dan keamanan berlapis.",
+      "short": "MVC inventory platform exposing full CRUD JSON API endpoints with layered input security.",
       "previews": [
         {
           "src": "assets/projects/pwl-api-get.webp",
-          "caption": "Pengujian endpoint RESTful JSON API (GET /api/read.php · 200 OK)",
+          "caption": "RESTful API verification in Postman (GET /api/read.php returning 200 OK JSON)",
           "width": 1280,
           "height": 720,
           "contain": false
         },
         {
           "src": "assets/projects/pwl-mvc.webp",
-          "caption": "Struktur direktori Custom MVC, PDO, dan SecurityHelper",
+          "caption": "Custom MVC directory layout showing Front Controller, Models, and SecurityHelper",
           "width": 1095,
           "height": 772,
           "contain": true
@@ -139,31 +171,31 @@
       "id": "djuara-coffee",
       "num": "03",
       "category": "web",
-      "category_label": "Aplikasi Web & REST API",
-      "title": "Sistem Informasi CRM & Kasir Multi-Cabang pada Djuara Coffee",
-      "context": "Pengelolaan Hubungan Pelanggan / CRM (Semester 3: Kelas Unggulan)",
-      "desc": "Rancang bangun sistem CRM dan Point of Sale (POS) untuk jaringan kedai kopi dengan 4 outlet cabang. Mengelola database pelanggan terpusat, engine perhitungan poin loyalitas otomatis berdasarkan tier pembelanjaan, pencatatan transaksi kasir harian, serta perancangan skema relasional ERD dan sequence diagram alur transaksi.",
+      "category_label": "Web Apps & REST API",
+      "title": "Multi-Branch CRM & Point of Sale for Djuara Coffee",
+      "context": "Customer Relationship Management (Semester 3 · Honors Class)",
+      "desc": "System design and prototype for a four-branch coffee shop network combining centralized customer profiles, automated tier-based loyalty point calculations, and daily cashier recording, supported by relational ERD schemas and BPMN/Sequence transaction diagrams.",
       "stack": [
         "PHP Native",
         "MySQL Relational",
         "Multi-Branch POS",
-        "Loyalty Points Engine",
-        "ERD & Sequence Modeling"
+        "Loyalty Engine",
+        "ERD & BPMN"
       ],
       "github": null,
       "demo": null,
-      "short": "Sistem CRM dan kasir untuk jaringan kedai kopi 4 cabang dengan poin loyalitas otomatis.",
+      "short": "CRM and POS workflow for a 4-outlet coffee shop chain with automated member loyalty points.",
       "previews": [
         {
           "src": "assets/projects/djuara-erd.webp",
-          "caption": "Skema Entity Relationship Diagram (ERD) CRM dan membership pelanggan",
+          "caption": "Relational Entity Relationship Diagram (ERD) for transactions, stock, and membership tiers",
           "width": 1280,
           "height": 723,
           "contain": true
         },
         {
           "src": "assets/projects/djuara-bpmn.webp",
-          "caption": "Pemodelan proses bisnis POS multi-cabang dengan pembayaran tunai dan QRIS",
+          "caption": "Multi-branch POS business process model covering cash and QRIS verification",
           "width": 1280,
           "height": 802,
           "contain": true
@@ -174,30 +206,31 @@
       "id": "penjualan-multimodul",
       "num": "04",
       "category": "web",
-      "category_label": "Aplikasi Web & REST API",
-      "title": "Aplikasi Web Manajemen Penjualan, Pegawai, Kategori & Supplier",
-      "context": "Pemrograman Web Dasar (Semester 3) · Proyek Individu (penjualan_7171baru)",
-      "desc": "Aplikasi web operasional ritel berbasis PHP dan MySQL yang menghubungkan 4 modul CRUD relasional yang saling berelasi: transaksi penjualan kasir, master data supplier, manajemen pegawai, dan kategori produk. Dilengkapi validasi form sisi server dan antarmuka responsif.",
+      "category_label": "Web Apps & REST API",
+      "title": "Retail Operations Web App (Sales, Staff, Categories & Suppliers)",
+      "context": "Basic Web Programming (Semester 3) · Individual Project",
+      "desc": "A PHP and MySQL operational web application connecting four relational CRUD modules: point-of-sale items, supplier master records, employee management, and product categories, complete with server-side validation and printable inventory tables.",
       "stack": [
         "PHP & MySQL",
-        "4 Modul CRUD Relasional",
-        "HTML5 / CSS3 / Vanilla JS",
-        "Bootstrap 5 Components"
+        "4 Relational Modules",
+        "HTML5 / CSS3",
+        "Vanilla JS",
+        "Server Validation"
       ],
       "github": null,
       "demo": null,
-      "short": "Aplikasi web ritel dengan 4 modul CRUD: penjualan, supplier, pegawai, dan kategori.",
+      "short": "Four-module retail CRUD application managing inventory, suppliers, employees, and categories.",
       "previews": [
         {
           "src": "assets/projects/penjualan-data.webp",
-          "caption": "Modul Data Barang: manajemen stok, harga, dan status relasional",
+          "caption": "Inventory table module displaying stock badges, pricing, and relational actions",
           "width": 1280,
           "height": 800,
           "contain": false
         },
         {
           "src": "assets/projects/penjualan-form.webp",
-          "caption": "Antarmuka form input barang dengan validasi dan kode otomatis",
+          "caption": "Item creation form with automatic product code generation and validation",
           "width": 1280,
           "height": 800,
           "contain": false
@@ -208,30 +241,31 @@
       "id": "pt-alkes",
       "num": "05",
       "category": "ux",
-      "category_label": "Analisis UML/BPMN & UI/UX",
-      "title": "Analisis & Perancangan Sistem Informasi Jual Beli Alat Kesehatan pada PT. Bina Givensa",
-      "context": "APST (Semester 2) & APSIO (Semester 3: Kelas Unggulan)",
-      "desc": "Kajian komprehensif analisis sistem rantai distribusi alat kesehatan medis. Memodelkan proses bisnis As-Is dan To-Be dengan standar notasi BPMN 2.0, menyusun spesifikasi kebutuhan sistem berbasis kerangka PIECES, serta merancang artefak diagram UML lengkap (Use Case, Activity, Sequence, dan Class Diagram).",
+      "category_label": "Systems Modeling & UI/UX",
+      "title": "Medical Equipment Distribution Systems Analysis (PT. Bina Givensa)",
+      "context": "Structured & Object-Oriented Systems Analysis (Semesters 2 & 3 · Honors Class)",
+      "desc": "End-to-end systems analysis for medical equipment procurement and hospital distribution. Mapped As-Is and To-Be processes in BPMN 2.0 (Bizagi), framed operational gaps with PIECES analysis, and authored complete DFD and UML artifact suites.",
       "stack": [
         "BPMN 2.0 (Bizagi)",
-        "UML (Use Case, Sequence, Class)",
-        "PIECES Analysis",
-        "Data Flow Diagram (DFD)"
+        "UML Diagrams",
+        "PIECES Framework",
+        "Data Flow Diagram",
+        "System Specs"
       ],
       "github": null,
       "demo": null,
-      "short": "Analisis dan perancangan sistem jual beli alat kesehatan memakai BPMN 2.0 dan UML.",
+      "short": "As-Is/To-Be BPMN modeling and full UML specification for medical supply distribution.",
       "previews": [
         {
           "src": "assets/projects/alkes-bpmn.webp",
-          "caption": "Pemodelan BPMN 2.0 proses bisnis distribusi alat kesehatan (To-Be)",
+          "caption": "To-Be BPMN 2.0 workflow connecting warehouse, courier, director, and hospital units",
           "width": 1280,
           "height": 687,
           "contain": true
         },
         {
           "src": "assets/projects/alkes-uml.webp",
-          "caption": "UML Class Diagram lengkap untuk alur pengadaan, stok, dan faktur",
+          "caption": "Comprehensive UML Class Diagram modeling procurement, contracts, invoices, and delivery",
           "width": 1280,
           "height": 1137,
           "contain": true
@@ -242,31 +276,31 @@
       "id": "dpm-km-joins",
       "num": "06",
       "category": "ux",
-      "category_label": "Analisis UML/BPMN & UI/UX",
-      "title": "Redesain UI/UX Situs Web DPM-KM UDINUS & Marketplace Pujasera",
-      "context": "Interaksi Manusia & Komputer (Semester 4) & Riset Publikasi Ilmiah",
-      "desc": "Riset antarmuka pengguna berbasis metode User-Centered Design (UCD). Melakukan evaluasi heuristik terhadap 10 prinsip Nielsen-Norman, merancang prototipe antarmuka wireframe hingga high-fidelity di Figma, serta menguji penerimaan pengguna melalui kuesioner System Usability Scale (SUS) dengan skor akhir 78.9 (Kategori Good / Grade B).",
+      "category_label": "Systems Modeling & UI/UX",
+      "title": "DPM-KM UDINUS Website UI/UX Redesign & Usability Research",
+      "context": "Human-Computer Interaction (Semester 4) · Scientific Manuscript",
+      "desc": "Interface redesign grounded in User-Centered Design (UCD) and Nielsen's 10 Usability Heuristics. Built functional high-fidelity web prototypes and validated user acceptance with System Usability Scale (SUS) testing, achieving a score of 78.9 (Good / Grade B).",
       "stack": [
         "10 Nielsen Heuristics",
-        "User-Centered Design (UCD)",
-        "System Usability Scale (SUS: 78.9)",
-        "Figma Hi-Fi Prototype",
-        "IBM SPSS Statistics"
+        "User-Centered Design",
+        "SUS Score: 78.9",
+        "Hi-Fi Prototype",
+        "IBM SPSS"
       ],
       "github": null,
       "demo": null,
-      "short": "Redesain UI/UX situs DPM-KM UDINUS dengan metode UCD dan skor SUS 78.9.",
+      "short": "Heuristic evaluation and UCD-driven website redesign validated at a 78.9 SUS usability score.",
       "previews": [
         {
           "src": "assets/projects/dpmkm-ui.webp",
-          "caption": "Prototipe redesain antarmuka situs web DPM-KM UDINUS (skor SUS 78,9)",
+          "caption": "Redesigned DPM-KM UDINUS landing page with structured navigation and aspiration portal",
           "width": 1280,
           "height": 617,
           "contain": false
         },
         {
           "src": "assets/projects/dpmkm-ucd.webp",
-          "caption": "Alur metodologi Heuristic Evaluation, User-Centered Design, dan SUS",
+          "caption": "Research workflow integrating Heuristic Evaluation, UCD iteration, and SUS scoring",
           "width": 939,
           "height": 759,
           "contain": true
@@ -274,34 +308,69 @@
       ]
     },
     {
-      "id": "itil-audit",
+      "id": "ml-pregnancy",
       "num": "07",
-      "category": "gov",
-      "category_label": "Tata Kelola & Audit TI",
-      "title": "Tata Kelola ITIL & Audit Layanan TI PDAM Tirta Moedal serta ERP Odoo PT Batik Semarang 16",
-      "context": "Tata Kelola Manajemen Layanan TI (Semester 4) & Audit SI (Semester 5)",
-      "desc": "Perancangan Service Strategy dan Service Catalogue berbasis ITIL v4 pada unit PDAM Tirta Moedal Kota Semarang, mencakup manajemen insiden, Service Level Agreement (SLA), dan Request for Change (RFC). Dilanjutkan dengan simulasi implementasi modul Supply Chain dan CRM pada open-source ERP Odoo.",
+      "category": "data",
+      "category_label": "Data Science & ML",
+      "title": "Maternal Health Risk Classification (ML) & Clinical Data Profiling",
+      "context": "Data Analytics & Data Mining (Semester 5) · Experimental Study",
+      "desc": "Executed 8 classification experiments comparing Decision Tree (CART) and Random Forest across a 1,000-row x 15-feature maternal dataset using an 80:20 stratified split with SMOTE and class-weighting. The tuned Random Forest champion reached 0.8308 ROC-AUC, 75.51% test accuracy, 80.29% specificity, and 64.41% recall, alongside 4-table outpatient data quality validation and K-Means clustering.",
       "stack": [
-        "ITIL v4 Framework",
-        "COBIT 5 Governance",
-        "ERP Odoo Open-Source",
-        "SLA & Incident Design",
-        "RFC Workflow"
+        "Python (Scikit-Learn)",
+        "Random Forest & CART",
+        "SMOTE Balancing",
+        "ROC-AUC: 0.8308",
+        "K-Means & Profiling"
       ],
       "github": null,
       "demo": null,
-      "short": "Perancangan layanan TI berbasis ITIL v4 untuk PDAM Tirta Moedal dan simulasi ERP Odoo.",
+      "short": "8-scenario ML classification reaching 0.8308 ROC-AUC paired with clinical data quality profiling.",
+      "previews": [
+        {
+          "src": "assets/projects/ml-classification.webp",
+          "caption": "Champion Random Forest evaluation: Confusion Matrix, ROC-AUC (0.8308), and Top 10 Feature Importance",
+          "width": 1280,
+          "height": 413,
+          "contain": true
+        },
+        {
+          "src": "assets/projects/ml-scenarios.webp",
+          "caption": "Cross-scenario comparison of train/test accuracy, recall, F1-score, and ROC-AUC (SKN-01 to SKN-08)",
+          "width": 1280,
+          "height": 497,
+          "contain": true
+        }
+      ]
+    },
+    {
+      "id": "itil-audit",
+      "num": "08",
+      "category": "gov",
+      "category_label": "IT Governance & Audit",
+      "title": "ITIL v4 Service Governance & IS Audit (PDAM Tirta Moedal & Odoo ERP)",
+      "context": "IT Service Management (Semester 4) & IS Audit (Semester 5)",
+      "desc": "Designed an ITIL v4 Service Strategy, Service Catalogue, SLA targets, incident handling, and Change Advisory Board Request for Change (RFC) workflow for Semarang's municipal water utility (PDAM Tirta Moedal), plus COBIT 5 DSS05/BAI06 audit checklists and open-source Odoo ERP simulation.",
+      "stack": [
+        "ITIL v4 Framework",
+        "COBIT 5 Governance",
+        "ISO/IEC 27001",
+        "Odoo ERP",
+        "RFC & SLA Design"
+      ],
+      "github": null,
+      "demo": null,
+      "short": "ITIL v4 service catalogue, SLA, and CAB RFC design for PDAM Tirta Moedal alongside Odoo ERP simulation.",
       "previews": [
         {
           "src": "assets/projects/itil-strategy.webp",
-          "caption": "Dokumen Service Strategy dan pemetaan stakeholder PDAM Tirta Moedal",
+          "caption": "ITIL v4 Service Strategy and stakeholder alignment matrix for PDAM Tirta Moedal",
           "width": 732,
           "height": 1035,
           "contain": true
         },
         {
           "src": "assets/projects/itil-rfc.webp",
-          "caption": "Formulir Request for Change (CR-TM-SI-2026-0031) dan keputusan CAB",
+          "caption": "Change Advisory Board Request for Change form (CR-TM-SI-2026-0031) and approval record",
           "width": 768,
           "height": 1048,
           "contain": true
@@ -310,33 +379,33 @@
     },
     {
       "id": "renstra-iot",
-      "num": "08",
+      "num": "09",
       "category": "gov",
-      "category_label": "Tata Kelola & Audit TI",
-      "title": "Perencanaan Strategis SI (Shopee & Bukalapak) serta Transformasi Digital Posyandu IoT",
-      "context": "Perencanaan Strategis SI & Transformasi Digital (Semester 4)",
-      "desc": "Penyusunan blueprint perencanaan strategis sistem informasi menggunakan metodologi Ward & Peppard, analisis kompetitif pasar e-commerce dengan Balanced Scorecard dan McFarlan Strategic Grid, serta perancangan konseptual integrasi perangkat IoT timbangan digital dengan sistem rekam medik Posyandu.",
+      "category_label": "IT Governance & Audit",
+      "title": "IS Strategic Planning (E-Commerce) & IoT Posyandu Digitalization",
+      "context": "IS Strategic Planning & Digital Transformation (Semester 4)",
+      "desc": "Formulated an Information Systems strategic blueprint using Ward & Peppard, Balanced Scorecard, Porter's Value Chain, and McFarlan Strategic Grid on e-commerce platforms, combined with an IoT Bluetooth scale and stadiometer transformation roadmap for community Posyandu health centers.",
       "stack": [
-        "Ward & Peppard Metodologi",
+        "Ward & Peppard",
         "Balanced Scorecard",
-        "McFarlan Strategic Grid",
-        "Arsitektur IoT & Cloud",
-        "Analisis Value Chain Porter"
+        "McFarlan Grid",
+        "IoT Architecture",
+        "Value Chain"
       ],
       "github": null,
       "demo": null,
-      "short": "Blueprint perencanaan strategis SI e-commerce dan konsep digitalisasi Posyandu berbasis IoT.",
+      "short": "Ward & Peppard IS strategy blueprint and 12-month KPI roadmap for IoT-enabled Posyandu centers.",
       "previews": [
         {
           "src": "assets/projects/renstra-bpmn.webp",
-          "caption": "Pemodelan BPMN proses pemesanan dan pengiriman pada analisis e-commerce",
+          "caption": "End-to-end order, payment, and logistics BPMN model from e-commerce strategic analysis",
           "width": 1280,
           "height": 724,
           "contain": true
         },
         {
           "src": "assets/projects/posyandu-kpi.webp",
-          "caption": "Target Key Performance Indicator 12 bulan digitalisasi Posyandu berbasis IoT",
+          "caption": "12-month Key Performance Indicator targets for IoT-based Posyandu health digitalization",
           "width": 1280,
           "height": 720,
           "contain": false
@@ -344,24 +413,18 @@
       ]
     }
   ],
-  "experience": {
-    "role": "Perancang Desain Produk, Kemasan & Antarmuka Web",
-    "company": "PT. LAMI Coffee",
-    "period": "2025",
-    "desc": "Merancang identitas visual merek, kemasan produk kopi komersial bersertifikasi halal, label nutrisi, serta perancangan tata letak antarmuka situs promosi dan katalog digital produk untuk mendukung kanal distribusi ritel."
-  },
   "certificate_groups": [
     {
       "id": "cisa",
       "badge": "CISA",
-      "title": "CISA: Audit Sistem Informasi",
+      "title": "CISA: Information Systems Auditing",
       "sub": "Packt · Coursera",
       "folder": "CISA",
       "items": [
         {
           "title": "Governance and Management of IT",
           "issuer": "Packt · Coursera",
-          "date": "14 Okt 2026",
+          "date": "14 Oct 2026",
           "code": "R0WJRU6VRCKS",
           "url": "https://coursera.org/verify/R0WJRU6VRCKS",
           "specialization": false,
@@ -370,7 +433,7 @@
         {
           "title": "Information Systems Auditing and Governance",
           "issuer": "Packt · Coursera",
-          "date": "14 Okt 2026",
+          "date": "14 Oct 2026",
           "code": "T92EH32V03CS",
           "url": "https://coursera.org/verify/T92EH32V03CS",
           "specialization": false,
@@ -379,7 +442,7 @@
         {
           "title": "Systems Acquisition, Development and Implementation",
           "issuer": "Packt · Coursera",
-          "date": "16 Okt 2026",
+          "date": "16 Oct 2026",
           "code": "C72TDKTWOYHY",
           "url": "https://coursera.org/verify/C72TDKTWOYHY",
           "specialization": false,
@@ -388,7 +451,7 @@
         {
           "title": "Information Systems Operations and Business Resiliency",
           "issuer": "Packt · Coursera",
-          "date": "16 Okt 2026",
+          "date": "16 Oct 2026",
           "code": "951XAIXFH40E",
           "url": "https://coursera.org/verify/951XAIXFH40E",
           "specialization": false,
@@ -397,7 +460,7 @@
         {
           "title": "Protection of Information Assets",
           "issuer": "Packt · Coursera",
-          "date": "18 Okt 2026",
+          "date": "18 Oct 2026",
           "code": "NVAZ4BOB517K",
           "url": "https://coursera.org/verify/NVAZ4BOB517K",
           "specialization": false,
@@ -406,7 +469,7 @@
         {
           "title": "CISA: Certified Information Systems Auditor (Specialization)",
           "issuer": "Packt · Coursera",
-          "date": "18 Okt 2026",
+          "date": "18 Oct 2026",
           "code": "JSNZDAE1VIHX",
           "url": "https://coursera.org/verify/specialization/JSNZDAE1VIHX",
           "specialization": true,
@@ -417,14 +480,14 @@
     {
       "id": "cissp",
       "badge": "CISSP",
-      "title": "CISSP: Keamanan Informasi",
+      "title": "CISSP: Information Security",
       "sub": "Infosec · Coursera",
       "folder": "CISSP",
       "items": [
         {
           "title": "CISSP Domain 1: Security and Risk Management",
           "issuer": "Infosec · Coursera",
-          "date": "7 Okt 2026",
+          "date": "7 Oct 2026",
           "code": "04K5WNWUJA4B",
           "url": "https://coursera.org/verify/04K5WNWUJA4B",
           "specialization": false,
@@ -433,7 +496,7 @@
         {
           "title": "CISSP Domain 2: Asset Security",
           "issuer": "Infosec · Coursera",
-          "date": "8 Okt 2026",
+          "date": "8 Oct 2026",
           "code": "0XA077W2N4QD",
           "url": "https://coursera.org/verify/0XA077W2N4QD",
           "specialization": false,
@@ -442,7 +505,7 @@
         {
           "title": "CISSP Domain 3: Security Architecture and Engineering",
           "issuer": "Infosec · Coursera",
-          "date": "11 Okt 2026",
+          "date": "11 Oct 2026",
           "code": "414I9NOCCBOW",
           "url": "https://coursera.org/verify/414I9NOCCBOW",
           "specialization": false,
@@ -451,7 +514,7 @@
         {
           "title": "CISSP Domain 4: Communication and Network Security",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "XAZTWDZ42N4A",
           "url": "https://coursera.org/verify/XAZTWDZ42N4A",
           "specialization": false,
@@ -460,7 +523,7 @@
         {
           "title": "CISSP Domain 5: Identity and Access Management (IAM)",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "GL2F0KE2SLAU",
           "url": "https://coursera.org/verify/GL2F0KE2SLAU",
           "specialization": false,
@@ -469,7 +532,7 @@
         {
           "title": "CISSP Domain 6: Security Assessment and Testing",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "OHT94P7FFJ7R",
           "url": "https://coursera.org/verify/OHT94P7FFJ7R",
           "specialization": false,
@@ -478,7 +541,7 @@
         {
           "title": "CISSP Domain 7: Security Operations",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "0F7B9HCA89LE",
           "url": "https://coursera.org/verify/0F7B9HCA89LE",
           "specialization": false,
@@ -487,7 +550,7 @@
         {
           "title": "CISSP Domain 8: Software Development Security",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "4UCPNY5LGYH0",
           "url": "https://coursera.org/verify/4UCPNY5LGYH0",
           "specialization": false,
@@ -496,7 +559,7 @@
         {
           "title": "Certified Information Systems Security Professional: CISSP (Specialization)",
           "issuer": "Infosec · Coursera",
-          "date": "12 Okt 2026",
+          "date": "12 Oct 2026",
           "code": "Y5ZOIG62VTDR",
           "url": "https://coursera.org/verify/specialization/Y5ZOIG62VTDR",
           "specialization": true,
@@ -532,7 +595,7 @@
         {
           "title": "Cluster Analysis in Data Mining",
           "issuer": "University of Illinois Urbana-Champaign",
-          "date": "7 Okt 2026",
+          "date": "7 Oct 2026",
           "code": "H58AP4Y2UNFC",
           "url": "https://coursera.org/verify/H58AP4Y2UNFC",
           "specialization": false,
@@ -543,7 +606,7 @@
     {
       "id": "data-integration",
       "badge": "DB",
-      "title": "Data Integration, Data Storage & Data Migration",
+      "title": "Data Integration, Storage & Migration",
       "sub": "SkillUp · Coursera",
       "folder": "Data Integration, Data Storage, & Data Migration",
       "items": [
@@ -568,7 +631,7 @@
         {
           "title": "Foundations of User Experience (UX) Design",
           "issuer": "Google · Coursera",
-          "date": "14 Mei 2026",
+          "date": "14 May 2026",
           "code": "2FUG2N7AUUF9",
           "url": "https://coursera.org/verify/2FUG2N7AUUF9",
           "specialization": false,
@@ -579,14 +642,14 @@
     {
       "id": "python-ds",
       "badge": "PY",
-      "title": "Python untuk Data Science & AI",
+      "title": "Python for Data Science & AI",
       "sub": "IBM · Coursera",
       "folder": "(folder utama)",
       "items": [
         {
           "title": "Python for Data Science, AI & Development",
           "issuer": "IBM · Coursera",
-          "date": "21 Okt 2026",
+          "date": "21 Oct 2026",
           "code": "6ONP0GNPNJ6J",
           "url": "https://coursera.org/verify/6ONP0GNPNJ6J",
           "specialization": false,
@@ -597,7 +660,7 @@
     {
       "id": "enterprise",
       "badge": "EA",
-      "title": "Arsitektur & Sistem Enterprise",
+      "title": "Enterprise Systems & Architecture",
       "sub": "EDUCBA · University of Minnesota · Coursera",
       "folder": "(belum ada file)",
       "items": [
@@ -624,23 +687,23 @@
   ],
   "contacts": [
     {
-      "label": "GitHub",
-      "value": "github.com/audreynabilla",
-      "url": "https://github.com/audreynabilla"
-    },
-    {
       "label": "Email",
       "value": "audreynabilla06@gmail.com",
       "url": "mailto:audreynabilla06@gmail.com"
     },
     {
-      "label": "Telepon",
-      "value": "081226749514",
+      "label": "Phone Number",
+      "value": "+62 812-2674-9514",
       "url": "tel:+6281226749514"
     },
     {
-      "label": "Instagram",
-      "value": "@audrey.nabilla",
+      "label": "GitHub",
+      "value": "github.com/audreynabilla",
+      "url": "https://github.com/audreynabilla"
+    },
+    {
+      "label": "Socials",
+      "value": "Instagram · @audrey.nabilla",
       "url": "https://instagram.com/audrey.nabilla"
     }
   ]

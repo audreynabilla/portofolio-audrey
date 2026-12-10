@@ -4,7 +4,17 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Header: auto-hide saat scroll + reveal saat hover atas ---------- */
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function syncOverlayLock() {
+    var anyOpen = $$('dialog[open]').length > 0;
+    document.body.classList.toggle('overlay-open', anyOpen);
+    document.body.classList.toggle('lock', anyOpen || $('#mobile-menu').classList.contains('open'));
+  }
+
+  /* ---------- Header: auto-hide on scroll + top-edge hover reveal ---------- */
   var header = $('.site-header');
   var isTouch = window.matchMedia('(hover: none)').matches;
   var lastY = window.scrollY || 0;
@@ -39,7 +49,7 @@
   document.addEventListener('mousemove', function (e) {
     if ((window.scrollY || 0) <= 40) return;
     var triggerZone = 44;
-    var keepZone = (header ? header.offsetHeight : 68) + 24;
+    var keepZone = (header ? header.offsetHeight : 66) + 24;
     if (e.clientY <= triggerZone) {
       pointerRevealed = true;
       syncHeader();
@@ -57,7 +67,7 @@
   });
   syncHeader();
 
-  /* ---------- Navbar desktop: pill yang mengikuti hover ---------- */
+  /* ---------- Navbar desktop: sliding hover pill ---------- */
   var nav = $('.nav-desktop');
   var pill = $('.nav-pill', nav);
   var links = $$('a', nav);
@@ -85,10 +95,12 @@
     window.addEventListener('resize', restPill);
   }
 
-  /* ---------- Section aktif ---------- */
-  var sections = $$('main section[id]');
+  /* ---------- Slide active state (Navbar + Right Slide Rail) ---------- */
+  var slides = $$('.slide-section');
+  var railDots = $$('.rail-dot');
   var mmLinks = $$('.mm-link');
-  if ('IntersectionObserver' in window) {
+
+  if ('IntersectionObserver' in window && slides.length) {
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -98,21 +110,26 @@
           a.classList.toggle('active', on);
           if (on) activeLink = a;
         });
+        if (id === 'cover') activeLink = null;
         restPill();
+        railDots.forEach(function (d) {
+          d.classList.toggle('active', d.getAttribute('href') === '#' + id);
+        });
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { so.observe(s); });
+    }, { rootMargin: '-42% 0px -48% 0px' });
+    slides.forEach(function (s) { so.observe(s); });
   }
 
-  /* ---------- Menu HP (geser dari kanan) ---------- */
+  /* ---------- Mobile menu drawer ---------- */
   var menu = $('#mobile-menu');
   var openBtn = $('.menu-btn');
   var closeBtn = $('.mm-close');
+
   function setMenu(open) {
     menu.classList.toggle('open', open);
-    document.body.classList.toggle('lock', open);
     openBtn.setAttribute('aria-expanded', open);
     menu.setAttribute('aria-hidden', !open);
+    syncOverlayLock();
     if (open) closeBtn.focus(); else openBtn.focus({ preventScroll: true });
   }
   openBtn.addEventListener('click', function () { setMenu(true); });
@@ -120,9 +137,9 @@
   mmLinks.forEach(function (a) {
     a.addEventListener('click', function () {
       menu.classList.remove('open');
-      document.body.classList.remove('lock');
       openBtn.setAttribute('aria-expanded', false);
       menu.setAttribute('aria-hidden', true);
+      syncOverlayLock();
     });
   });
   document.addEventListener('keydown', function (e) {
@@ -132,20 +149,166 @@
     if (m.matches && menu.classList.contains('open')) setMenu(false);
   });
 
-  /* ---------- Reveal saat scroll ---------- */
-  var revealEls = $$('.reveal, .ed-section-head');
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = $$('.reveal, .section-head');
   if ('IntersectionObserver' in window && !reduce) {
     var ro = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
     revealEls.forEach(function (el) { ro.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- Proyek: 2 kolom -> expand full-width dengan transisi FLIP halus ---------- */
+  /* ---------- Shared Lightbox for project images ---------- */
+  var lb = $('#img-lightbox');
+  var lbImg = $('.lb-img', lb);
+  var lbCap = $('.lb-caption', lb);
+  var lastShotBtn = null;
+
+  function openLightbox(src, alt, caption, triggerEl) {
+    if (!lb) return;
+    lbImg.src = src;
+    lbImg.alt = alt || caption || 'Project preview';
+    lbCap.textContent = caption || alt || '';
+    lastShotBtn = triggerEl || null;
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+    syncOverlayLock();
+  }
+  function closeLightbox() {
+    if (!lb || !lb.open) return;
+    if (reduce) { lb.close(); return; }
+    lb.classList.add('closing');
+    setTimeout(function () { lb.classList.remove('closing'); lb.close(); }, 200);
+  }
+  if (lb) {
+    $$('.shot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = $('img', btn);
+        var fig = btn.closest('.proj-shot');
+        var cap = fig ? $('figcaption', fig) : null;
+        openLightbox(img.currentSrc || img.src, img.alt, cap ? cap.textContent : img.alt, btn);
+      });
+    });
+    $('.lb-close', lb).addEventListener('click', closeLightbox);
+    lb.addEventListener('cancel', function (e) { e.preventDefault(); closeLightbox(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+    lb.addEventListener('close', function () {
+      syncOverlayLock();
+      if (lastShotBtn) lastShotBtn.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- SLIDE 3: What I've Learned (4 Pillars -> Blur Featured Project Modal) ---------- */
+  var portfolioDataEl = $('#portfolio-data');
+  var portfolioData = portfolioDataEl ? JSON.parse(portfolioDataEl.textContent) : { pillars: [], projects: [], certificates: [] };
+  var projectsById = {};
+  (portfolioData.projects || []).forEach(function (p) { projectsById[p.id] = p; });
+
+  var pillarDlg = $('#pillar-dlg');
+  var pillarKicker = $('.dlg-kicker', pillarDlg);
+  var pillarTitle = $('.dlg-title', pillarDlg);
+  var pillarSub = $('.dlg-sub', pillarDlg);
+  var pillarBody = $('.pillar-modal-body', pillarDlg);
+  var lastPillarBtn = null;
+  var currentPillarIdx = 0;
+
+  function openPillarModal(idx, triggerBtn) {
+    var pillars = portfolioData.pillars || [];
+    var pil = pillars[idx];
+    if (!pil || !pillarDlg) return;
+    currentPillarIdx = idx;
+    if (triggerBtn) lastPillarBtn = triggerBtn;
+
+    var proj = projectsById[pil.featured_project_id];
+    if (!proj) return;
+
+    pillarKicker.textContent = 'Pillar ' + pil.num + ' · Featured Project';
+    pillarTitle.textContent = proj.title;
+    pillarSub.textContent = pil.title + ' · ' + proj.context;
+
+    var shotsHtml = (proj.previews || []).map(function (sh) {
+      var cls = sh.contain ? 'shot-btn shot-contain' : 'shot-btn';
+      return '<figure class="proj-shot">' +
+        '<button type="button" class="' + cls + '" data-src="' + escHtml(sh.src) + '" data-cap="' + escHtml(sh.caption) + '" aria-label="Zoom preview: ' + escHtml(sh.caption) + '">' +
+          '<img src="' + escHtml(sh.src) + '" alt="' + escHtml(sh.caption) + '" width="' + sh.width + '" height="' + sh.height + '">' +
+          '<span class="shot-zoom" aria-hidden="true">Zoom</span>' +
+        '</button>' +
+        '<figcaption>' + escHtml(sh.caption) + '</figcaption>' +
+      '</figure>';
+    }).join('');
+
+    var tagsHtml = (proj.stack || []).map(function (t) {
+      return '<span class="ed-tag">' + escHtml(t) + '</span>';
+    }).join('');
+
+    var repoHtml = proj.github
+      ? '<a class="ed-link" href="' + escHtml(proj.github) + '" target="_blank" rel="noopener noreferrer">' +
+          'GitHub Repository <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</a>'
+      : '<span class="no-repo">Academic case study archive.</span>';
+
+    var prevDis = idx === 0 ? ' disabled' : '';
+    var nextDis = idx === pillars.length - 1 ? ' disabled' : '';
+
+    pillarBody.innerHTML =
+      '<div class="pm-shots">' + shotsHtml + '</div>' +
+      '<p class="ed-project-desc">' + escHtml(proj.desc) + '</p>' +
+      '<div class="ed-tags">' + tagsHtml + '</div>' +
+      '<div class="pm-foot">' +
+        '<div>' + repoHtml + '</div>' +
+        '<div class="cert-nav-row" style="min-width:230px">' +
+          '<button type="button" class="cert-nav-btn pm-nav" data-dir="-1"' + prevDis + '>← Prev Pillar</button>' +
+          '<button type="button" class="cert-nav-btn pm-nav" data-dir="1"' + nextDis + '>Next Pillar →</button>' +
+        '</div>' +
+      '</div>';
+
+    $$('.shot-btn', pillarBody).forEach(function (sb) {
+      sb.addEventListener('click', function () {
+        openLightbox(sb.getAttribute('data-src'), sb.getAttribute('data-cap'), sb.getAttribute('data-cap'), sb);
+      });
+    });
+
+    $$('.pm-nav', pillarBody).forEach(function (nb) {
+      nb.addEventListener('click', function () {
+        var dir = parseInt(nb.getAttribute('data-dir'), 10);
+        openPillarModal(currentPillarIdx + dir);
+      });
+    });
+
+    pillarBody.scrollTop = 0;
+    if (!pillarDlg.open) {
+      if (pillarDlg.showModal) pillarDlg.showModal(); else pillarDlg.setAttribute('open', '');
+    }
+    syncOverlayLock();
+  }
+
+  function closePillarDlg() {
+    if (!pillarDlg || !pillarDlg.open) return;
+    if (reduce) { pillarDlg.close(); return; }
+    pillarDlg.classList.add('closing');
+    setTimeout(function () { pillarDlg.classList.remove('closing'); pillarDlg.close(); }, 210);
+  }
+
+  if (pillarDlg) {
+    $$('.pillar-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var idx = parseInt(card.getAttribute('data-pillar-index'), 10);
+        openPillarModal(idx, card);
+      });
+    });
+    $('.dlg-close', pillarDlg).addEventListener('click', closePillarDlg);
+    pillarDlg.addEventListener('cancel', function (e) { e.preventDefault(); closePillarDlg(); });
+    pillarDlg.addEventListener('click', function (e) { if (e.target === pillarDlg) closePillarDlg(); });
+    pillarDlg.addEventListener('close', function () {
+      syncOverlayLock();
+      if (lastPillarBtn) lastPillarBtn.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- SLIDE 4: What I've Built (3 cards/row, downward expand only) ---------- */
   var projs = $$('.proj');
 
   function setProjState(p, open) {
@@ -155,62 +318,28 @@
     p.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
     body.setAttribute('aria-hidden', !open);
-    label.textContent = open ? 'Tutup detail' : 'Lihat detail';
+    label.textContent = open ? 'Close details' : 'View details';
   }
 
   projs.forEach(function (p) {
     var btn = $('.proj-trigger', p);
     btn.addEventListener('click', function () {
       var willOpen = !p.classList.contains('open');
-      var visible = projs.filter(function (x) { return !x.hidden; });
-      var firstRects = new Map();
-      visible.forEach(function (x) { firstRects.set(x, x.getBoundingClientRect()); });
-
       projs.forEach(function (o) {
         if (o !== p && o.classList.contains('open')) setProjState(o, false);
       });
       setProjState(p, willOpen);
-
-      if (!reduce) {
-        visible.forEach(function (x) {
-          var first = firstRects.get(x);
-          var last = x.getBoundingClientRect();
-          var dx = first.left - last.left;
-          var dy = first.top - last.top;
-          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
-            x.style.transition = 'none';
-            x.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
-          }
-        });
-        void document.body.offsetWidth;
-        requestAnimationFrame(function () {
-          visible.forEach(function (x) {
-            if (x.style.transform) {
-              x.style.transition = 'transform 0.46s cubic-bezier(0.22, 1, 0.36, 1)';
-              x.style.transform = '';
-            }
-          });
-          setTimeout(function () {
-            visible.forEach(function (x) {
-              x.style.transition = '';
-              x.style.transform = '';
-            });
-          }, 480);
-        });
-      }
-
       if (willOpen) {
         setTimeout(function () {
           var rect = p.getBoundingClientRect();
-          if (rect.top < 28) {
-            window.scrollTo({ top: window.scrollY + rect.top - 28, behavior: reduce ? 'auto' : 'smooth' });
+          if (rect.top < 24) {
+            window.scrollTo({ top: window.scrollY + rect.top - 24, behavior: reduce ? 'auto' : 'smooth' });
           }
         }, 120);
       }
     });
   });
 
-  /* ---------- Proyek: filter kategori ---------- */
   var catBtns = $$('.cat-btn');
   catBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -224,50 +353,15 @@
         p.hidden = !show;
         if (show) {
           p.classList.remove('pop'); void p.offsetWidth;
-          p.style.setProperty('--d', (n++ * 60) + 'ms');
+          p.style.setProperty('--d', (n++ * 50) + 'ms');
           p.classList.add('pop');
         }
       });
     });
   });
 
-  /* ---------- Lightbox preview gambar proyek ---------- */
-  var lb = $('#img-lightbox');
-  var lbImg = $('.lb-img', lb);
-  var lbCap = $('.lb-caption', lb);
-  var lastShotBtn = null;
-
-  function openLightbox(btn) {
-    if (!lb) return;
-    var img = $('img', btn);
-    var fig = btn.closest('.proj-shot');
-    var cap = fig ? $('figcaption', fig) : null;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
-    lbCap.textContent = cap ? cap.textContent : img.alt;
-    lastShotBtn = btn;
-    document.body.classList.add('lock', 'overlay-open');
-    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
-  }
-  function closeLightbox() {
-    if (!lb || !lb.open) return;
-    lb.close();
-  }
-  if (lb) {
-    $$('.shot-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () { openLightbox(btn); });
-    });
-    $('.lb-close', lb).addEventListener('click', closeLightbox);
-    lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
-    lb.addEventListener('close', function () {
-      document.body.classList.remove('lock', 'overlay-open');
-      if (lastShotBtn) lastShotBtn.focus({ preventScroll: true });
-    });
-  }
-
-  /* ---------- Sertifikasi: folder solid -> overlay blur 2 tahap ---------- */
-  var certDataEl = $('#cert-data');
-  var certGroups = certDataEl ? JSON.parse(certDataEl.textContent) : [];
+  /* ---------- SLIDE 5: Certificate (Unified dark folders -> 2-stage blur overlay) ---------- */
+  var certGroups = portfolioData.certificates || [];
   var certById = {};
   certGroups.forEach(function (g) { certById[g.id] = g; });
 
@@ -292,17 +386,13 @@
   var lastFolder = null;
   var lastPointerType = 'mouse';
 
-  function escHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
   function showGridStage() {
     stageDetail.hidden = true;
     stageGrid.hidden = false;
   }
 
   function renderGridStage(group) {
-    dlgKicker.textContent = group.items.length + ' sertifikat';
+    dlgKicker.textContent = group.items.length + (group.items.length === 1 ? ' Certificate' : ' Certificates');
     dlgTitle.textContent = group.title;
     dlgSub.textContent = group.sub;
     dlgGrid.innerHTML = '';
@@ -316,14 +406,14 @@
       var numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       var mediaHtml = item.image
         ? '<img src="' + escHtml(item.image) + '" alt="' + escHtml(item.title) + '" width="1100" height="850" loading="lazy">'
-        : '<div class="cert-thumb-paper"><span>Kredensial Kursus</span><strong>' + escHtml(item.title) + '</strong><em>' + escHtml(item.issuer) + ' · ' + escHtml(item.date) + '</em></div>';
+        : '<div class="cert-thumb-paper"><span>Course Archive</span><strong>' + escHtml(item.title) + '</strong><em>' + escHtml(item.issuer) + ' · ' + escHtml(item.date) + '</em></div>';
       var specBadge = item.specialization ? '<span class="cert-thumb-spec">Specialization</span>' : '';
 
       btn.innerHTML =
         '<div class="cert-thumb-media">' + mediaHtml + '<span class="cert-thumb-num">' + numStr + '</span>' + specBadge + '</div>' +
         '<div class="cert-thumb-body">' +
           '<div class="cert-thumb-title">' + escHtml(item.title) + '</div>' +
-          '<span class="cert-thumb-hint">Ketuk untuk detail</span>' +
+          '<span class="cert-thumb-hint">View credential details</span>' +
         '</div>';
 
       btn.addEventListener('click', function () {
@@ -347,35 +437,35 @@
     detailTitle.textContent = item.title;
 
     if (item.image) {
-      detailMedia.innerHTML = '<img src="' + escHtml(item.image) + '" alt="Sertifikat ' + escHtml(item.title) + '" width="1100" height="850">';
+      detailMedia.innerHTML = '<img src="' + escHtml(item.image) + '" alt="Certificate ' + escHtml(item.title) + '" width="1100" height="850">';
     } else {
       detailMedia.innerHTML =
         '<div class="cert-detail-paper">' +
-          '<span>Arsip Kredensial</span>' +
+          '<span>Credential Archive</span>' +
           '<strong>' + escHtml(item.title) + '</strong>' +
           '<em>' + escHtml(item.issuer) + ' · ' + escHtml(item.date) + '</em>' +
         '</div>';
     }
 
     detailMeta.innerHTML =
-      '<dt>Penerbit</dt><dd>' + escHtml(item.issuer) + '</dd>' +
-      '<dt>Tanggal</dt><dd>' + escHtml(item.date) + '</dd>' +
-      '<dt>Kode ID</dt><dd>' + escHtml(item.code || 'Belum tersedia') + '</dd>' +
-      '<dt>Kategori</dt><dd>' + (item.specialization ? 'Spesialisasi' : 'Sertifikat Kursus') + '</dd>';
+      '<dt>Issuer</dt><dd>' + escHtml(item.issuer) + '</dd>' +
+      '<dt>Issued</dt><dd>' + escHtml(item.date) + '</dd>' +
+      '<dt>Credential ID</dt><dd>' + escHtml(item.code || 'Not yet issued') + '</dd>' +
+      '<dt>Type</dt><dd>' + (item.specialization ? 'Specialization' : 'Course Certificate') + '</dd>';
 
     var verifyHtml = item.url
       ? '<a class="verify-btn" href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span>Verifikasi di Coursera</span>' +
+          '<span>Verify on Coursera</span>' +
           '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '</a>'
-      : '<div class="no-link-box">Tautan verifikasi Coursera belum tersedia untuk sertifikat ini.</div>';
+      : '<div class="no-link-box">Verification URL is not yet available for this credential.</div>';
 
     var prevDisabled = idx === 0 ? ' disabled' : '';
     var nextDisabled = idx === total - 1 ? ' disabled' : '';
     detailActions.innerHTML = verifyHtml +
       '<div class="cert-nav-row">' +
-        '<button type="button" class="cert-nav-btn" data-dir="-1"' + prevDisabled + '>← Sebelumnya</button>' +
-        '<button type="button" class="cert-nav-btn" data-dir="1"' + nextDisabled + '>Berikutnya →</button>' +
+        '<button type="button" class="cert-nav-btn" data-dir="-1"' + prevDisabled + '>← Previous</button>' +
+        '<button type="button" class="cert-nav-btn" data-dir="1"' + nextDisabled + '>Next →</button>' +
       '</div>';
 
     $$('.cert-nav-btn', detailActions).forEach(function (nb) {
@@ -398,8 +488,8 @@
     currentGroup = group;
     lastFolder = folderBtn;
     renderGridStage(group);
-    document.body.classList.add('lock', 'overlay-open');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    syncOverlayLock();
   }
 
   function closeDlg() {
@@ -442,7 +532,7 @@
   });
 
   dlg.addEventListener('close', function () {
-    document.body.classList.remove('lock', 'overlay-open');
+    syncOverlayLock();
     showGridStage();
     if (lastFolder) lastFolder.focus({ preventScroll: true });
   });
@@ -460,7 +550,7 @@
     }
   });
 
-  /* ---------- Sertifikasi: pencarian ---------- */
+  /* ---------- Search filter ---------- */
   var search = $('#cred-search');
   var empty = $('.no-result');
   if (search) {
